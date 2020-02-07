@@ -4,6 +4,107 @@ https://facebook.github.io/react-native/
 
 ***
 
+# Installing dependencies
+
+## Node, Python2, JDK
+### 1. on Windows
+1) Install the 'chocolatey', a popular package manager for Windows
+ - Simplify Complex Processes, Save Time & Effort
+ - Write Once, Deploy Anywhere, with Anything, and then Simply Track & Manage
+ * https://chocolatey.org/install
+
+> Run Administrative PowerShell, and also ensure Get-ExecutionPolicy is not Restricted. If it returns 'Restricted', then run 'Set-ExecutionPolicy AllSigned'
+```
+PS C:\WINDOWS\system32> Get-ExecutionPolicy
+Restricted
+PS C:\WINDOWS\system32> Set-ExecutionPolicy AllSigned
+
+Execution Policy Change
+The execution policy helps protect you from scripts that you do not trust. Changing the execution policy might expose
+you to the security risks described in the about_Execution_Policies help topic at
+https:/go.microsoft.com/fwlink/?LinkID=135170. Do you want to change the execution policy?
+[Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "N"): A
+PS C:\WINDOWS\system32> Get-ExecutionPolicy
+AllSigned
+PS C:\WINDOWS\system32> Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))
+Getting latest version of the Chocolatey package for download.
+Getting Chocolatey from https://chocolatey.org/api/v2/package/chocolatey/0.10.15.
+Downloading 7-Zip commandline tool prior to extraction.
+Extracting C:\Users\hyungkyu.lee\AppData\Local\Temp\chocolatey\chocInstall\chocolatey.zip to C:\Users\hyungkyu.lee\AppData\Local\Temp\chocolatey\chocInstall...
+Installing chocolatey on this machine
+Creating ChocolateyInstall as an environment variable (targeting 'Machine')
+  Setting ChocolateyInstall to 'C:\ProgramData\chocolatey'
+WARNING: It's very likely you will need to close and reopen your shell
+  before you can use choco.
+Restricting write permissions to Administrators
+We are setting up the Chocolatey package repository.
+The packages themselves go to 'C:\ProgramData\chocolatey\lib'
+  (i.e. C:\ProgramData\chocolatey\lib\yourPackageName).
+A shim file for the command line goes to 'C:\ProgramData\chocolatey\bin'
+  and points to an executable in 'C:\ProgramData\chocolatey\lib\yourPackageName'.
+
+Creating Chocolatey folders if they do not already exist.
+
+WARNING: You can safely ignore errors related to missing log files when
+  upgrading from a version of Chocolatey less than 0.9.9.
+  'Batch file could not be found' is also safe to ignore.
+  'The system cannot find the file specified' - also safe.
+chocolatey.nupkg file not installed in lib.
+ Attempting to locate it from bootstrapper.
+PATH environment variable does not have C:\ProgramData\chocolatey\bin in it. Adding...
+WARNING: Not setting tab completion: Profile file does not exist at
+'C:\Users\hyungkyu.lee\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1'.
+Chocolatey (choco.exe) is now ready.
+You can call choco from anywhere, command line or powershell by typing choco.
+Run choco /? for a list of functions.
+You may need to shut down and restart powershell and/or consoles
+ first prior to using choco.
+Ensuring chocolatey commands are on the path
+Ensuring chocolatey.nupkg is in the lib folder
+```
+check if choco is correctly installed. 
+```
+PS C:\WINDOWS\system32> choco
+Chocolatey v0.10.15
+Please run 'choco -?' or 'choco <command> -?' for help menu.
+```
+
+2) Install JDK
+
+> Open an Administrator Command Prompt (right click Command Prompt and select "Run as Administrator"), then run the following command:
+```
+choco install -y nodejs.install python2 jdk8
+```
+
+check the version of node(8.3+) and java(1.8.0+)
+```
+PS C:\WINDOWS\system32> java -version
+java version "1.8.0_211"
+Java(TM) SE Runtime Environment (build 1.8.0_211-b12)
+Java HotSpot(TM) 64-Bit Server VM (build 25.211-b12, mixed mode)
+PS C:\WINDOWS\system32> node -v
+v13.7.0
+PS C:\WINDOWS\system32> npm -v
+6.13.6
+```
+
+## Android development environment
+### 1. on Windows
+
+Install Android Studio
+```
+https://developer.android.com/studio/index.html
+```
+> Choose a "Custom" setup when prompted to select an installation type. Make sure the boxes next to all of the following are checked: Android SDK, Android SDK Platform, Performance (Intel ® HAXM) (See here for AMD), Android Virtual Device
+
+
+```
+```
+```
+```
+
+*** 
+
 # Settings
 
 ## How to setup Android on MacOS
