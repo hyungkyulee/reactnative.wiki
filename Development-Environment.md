@@ -7,7 +7,7 @@ https://facebook.github.io/react-native/
 # Installing dependencies
 
 ## Node, Python2, JDK
-### 1. on Windows
+### on Windows
 1) Install the 'chocolatey', a popular package manager for Windows
  - Simplify Complex Processes, Save Time & Effort
  - Write Once, Deploy Anywhere, with Anything, and then Simply Track & Manage
@@ -62,21 +62,22 @@ You may need to shut down and restart powershell and/or consoles
 Ensuring chocolatey commands are on the path
 Ensuring chocolatey.nupkg is in the lib folder
 ```
-check if choco is correctly installed. 
+
+2) check if choco is correctly installed. 
 ```
 PS C:\WINDOWS\system32> choco
 Chocolatey v0.10.15
 Please run 'choco -?' or 'choco <command> -?' for help menu.
 ```
 
-2) Install JDK
+3) Install JDK
 
 > Open an Administrator Command Prompt (right click Command Prompt and select "Run as Administrator"), then run the following command:
 ```
 choco install -y nodejs.install python2 jdk8
 ```
 
-check the version of node(8.3+) and java(1.8.0+)
+4) check the version of node(8.3+) and java(1.8.0+)
 ```
 PS C:\WINDOWS\system32> java -version
 java version "1.8.0_211"
@@ -89,19 +90,43 @@ PS C:\WINDOWS\system32> npm -v
 ```
 
 ## Android development environment
-### 1. on Windows
+### on Windows
 
-Install Android Studio
+1) Install Android Studio
 ```
 https://developer.android.com/studio/index.html
 ```
 > Choose a "Custom" setup when prompted to select an installation type. Make sure the boxes next to all of the following are checked: Android SDK, Android SDK Platform, Performance (Intel ® HAXM) (See here for AMD), Android Virtual Device
 
+2) Install the Android SDK
+Android Studio installs the latest Android SDK by default. Building a React Native app with native code, however, requires the Android 9 (Pie) SDK in particular. Additional Android SDKs can be installed through the SDK Manager in Android Studio.
 
+Appearance & Behavior → System Settings → Android SDK → "SDK Platforms" tab
+Look for and expand the Android 9 (Pie) entry
 ```
+Android SDK Platform 28
+Intel x86 Atom_64 System Image or Google APIs Intel x86 Atom System Image
 ```
+"SDK Tools" tab
 ```
+expand the "Android SDK Build-Tools" entry, then make sure that 28.0.3 is selected.
 ```
+
+3) Configure the ANDROID_HOME environment variable
+
+Open the System pane under System and Security in the Windows Control Panel, then click on Change settings.... Open the Advanced tab and click on Environment Variables.... Click on New... 
+```
+ANDROID_HOME
+c:\Users\YOUR_USERNAME\AppData\Local\Android\Sdk
+```
+> You can find the actual location of the SDK in the Android Studio "Preferences" dialog, under Appearance & Behavior → System Settings → Android SDK.
+
+4) Add platform-tools to Path
+Open the System pane under System and Security in the Windows Control Panel, then click on Change settings.... Open the Advanced tab and click on Environment Variables.... Select the Path variable, then click Edit. Click New and add the path to platform-tools to the list.
+```
+c:\Users\YOUR_USERNAME\AppData\Local\Android\Sdk\platform-tools
+```
+
 
 *** 
 
