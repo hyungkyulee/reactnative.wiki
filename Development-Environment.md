@@ -70,7 +70,7 @@ Chocolatey v0.10.15
 Please run 'choco -?' or 'choco <command> -?' for help menu.
 ```
 
-3) Install JDK
+3) Install packages
 
 > Open an Administrator Command Prompt (right click Command Prompt and select "Run as Administrator"), then run the following command:
 ```
